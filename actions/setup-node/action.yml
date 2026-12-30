@@ -1,0 +1,35 @@
+name: Set up Node and the pinned npm
+description: Node from .nvmrc, the npm cache, and the npm version package.json pins.
+
+# Run actions/checkout first: this reads the calling repo's .nvmrc and package.json.
+# It doesn't run `npm ci`, because some jobs install only one workspace.
+
+inputs:
+  registry-url:
+    description: Registry to write into .npmrc. Set it only in release workflows.
+    required: false
+    default: ''
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: .nvmrc
+        cache: npm
+        registry-url: ${{ inputs.registry-url }}
+
+    # setup-node ignores `packageManager`, so without this step the pin does nothing.
+    - name: Use the pinned npm
+      shell: bash
+      run: |
+        set -euo pipefail
+        PM="$(node -p "require('./package.json').packageManager || ''")"
+        case "$PM" in
+          npm@*) ;;
+          *) echo "::error::package.json must pin npm in packageManager, for example npm@12.2.3 (found: '${PM}')"; exit 1 ;;
+        esac
+        WANT="${PM#npm@}"
+        WANT="${WANT%%+*}"
+        if [ "$(npm --version)" != "$WANT" ]; then npm install --global "npm@${WANT}"; fi
+        echo "node $(node --version), npm $(npm --version)"
