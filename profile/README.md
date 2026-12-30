@@ -25,7 +25,7 @@ Open-source, MIT-licensed AT Protocol primitives built for Cloudflare Workers. E
 | **PF-01** | [**atproto-cf-auth**](https://github.com/phonicfactory/atproto-cf-auth) | `@phonicfactory/atproto-cf-auth` | AT Protocol OAuth and inter-service auth for Cloudflare Workers (Web Crypto, D1/KV/Postgres, Durable Object refresh locks). |
 | **PF-02** | [**bouncer**](https://github.com/phonicfactory/bouncer) | `@phonicfactory/bouncer-*` · `com.phonicfactory.bouncer.*` | Zero-PII AT Protocol Space access policy, namespaced DID lists, and vitality broker. |
 | **PF-03** | [**switchboard**](https://github.com/phonicfactory/switchboard) | `@phonicfactory/switchboard-*` · `com.phonicfactory.switchboard.*` | Telecom and off-protocol identity bridge for Twilio Voice/SMS, STIR/SHAKEN trust tiers, and call screening. |
-| **PF-04** | [**antiphony**](https://github.com/phonicfactory/antiphony) | `@antiphony/*` · `dev.antiphony.*` | Headless call-and-response audio infrastructure, transcription, and renditions ([docs.antiphony.dev](https://docs.antiphony.dev)). |
+| **PF-04** | [**antiphony**](https://github.com/phonicfactory/antiphony) | `@phonicfactory/antiphony-*` · `dev.antiphony.*` | Headless call-and-response audio infrastructure, transcription, and renditions ([docs.antiphony.dev](https://docs.antiphony.dev)). |
 
 ## Design Principles
 
