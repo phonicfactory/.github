@@ -1,0 +1,27 @@
+name: Verify
+
+# Shared CI for Phonic Factory repos: install, then `npm run verify`.
+# It has no switches on purpose. What gets checked is decided by the calling
+# repo's `verify` script, so the same checks run anywhere. See FACTORY.md.
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    # A ceiling for hung runs, not a budget.
+    timeout-minutes: 15
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+      EXPO_NO_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: phonicfactory/.github/actions/setup-node@v1
+      - run: npm ci
+      - run: npm run verify
