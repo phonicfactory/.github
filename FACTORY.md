@@ -26,7 +26,6 @@ Read [PHILOSOPHY.md](PHILOSOPHY.md) for why these products exist.
 
 - **CI only calls `verify`. Checks never live in workflow files.** Every repo has an `npm run verify` that runs its core checks and needs no credentials. The same command runs on a laptop, on GitHub Actions, and later on Cloudflare.
 - Checks that need more than the code, such as browser tests, container builds or a comparison with the main branch, stay in separate CI steps or jobs.
-- `antiphony` and `vox-pop` still list their core checks as separate CI steps. Until they switch, change `verify` and the workflow together.
 - Pin third-party GitHub Actions to a commit SHA, and shared Phonic Factory workflows to a major version tag such as `@v1`.
 - Rulesets match required checks by name. Renaming a CI job means updating the ruleset at the same time, or nothing can merge.
 
