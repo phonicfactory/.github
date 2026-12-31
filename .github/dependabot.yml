@@ -1,0 +1,16 @@
+# Keeps the pinned actions current in the shared workflow and setup step.
+# After merging an update, move the v1 tag, or other repos won't get it.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /actions/setup-node
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]

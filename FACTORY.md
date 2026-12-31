@@ -29,6 +29,13 @@ Read [PHILOSOPHY.md](PHILOSOPHY.md) for why these products exist.
 - Pin third-party GitHub Actions to a commit SHA, and shared Phonic Factory workflows to a major version tag such as `@v1`.
 - Rulesets match required checks by name. Renaming a CI job means updating the ruleset at the same time, or nothing can merge.
 
+### Updates
+
+- Every repo has the same `.github/dependabot.yml` setup: weekly grouped updates, after a 7-day wait so a broken or hijacked release is usually caught first. Security fixes don't wait.
+- Nothing merges by itself. Merging can deploy a live app.
+- Raise major versions of shared tools (Node, npm, TypeScript) in every repo together.
+- When something pins a vulnerable package, use a narrow `overrides` entry with a `//overrides.<name>` note saying when to remove it.
+
 ## 3. Names
 
 - **NSIDs:** shared primitives use `com.phonicfactory.<service>.*`. Antiphony and the products keep their own roots: `dev.antiphony.*`, `audio.voxpop.*`, `app.bardcast.*` and `app.kinship.*`. Define each root once in code.
