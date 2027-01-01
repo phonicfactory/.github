@@ -6,7 +6,7 @@ This page says how the products fit together and where they're heading. It isn't
 
 ## The idea
 
-A phone app that does everything does nothing with care. We're taking it apart. Capturing, sending, listening, talking as a group, knowing people and live calling are different acts, and each deserves its own instrument. The instruments share machinery, and the person owns what passes through them.
+A phone app that does everything does nothing with care. We're taking it apart. Capturing, sending, working through replies, finding something to hear, talking as a group, knowing people and live calling are different acts, and each deserves its own instrument. The instruments share machinery, and the person owns what passes through them.
 
 ## What we hold to
 
@@ -26,7 +26,8 @@ A phone app that does everything does nothing with care. We're taking it apart. 
 | **Vox Pop** | Listen to what comes back | Creates prompts, collects replies and works through them. Can collect on public prompts from other apps. Web, mobile, embed | "TweetDeck for voice": every prompt you have out, wherever it was recorded |
 | **Kinship** | Know your people | Android contacts app, with rings of closeness and a talk log. Live sharing is built but off | Helping other instruments respect closeness, if the person chooses |
 | **Bardcast** | Talk as a group | Game nights turned into an audio show in players' voices. A campaign already works as a group chat | A group messaging app with a strong point of view, not a general one |
-| **Dialer** | Talk live | Doesn't exist | A separate app, because ringing and talking need a different design from recording |
+| **Audio browser** (no name yet) | Find something to hear | Doesn't exist | A place to browse and play public audio, such as podcasts and public prompts |
+| **Dialer** | Talk live | Doesn't exist | An app for placing calls. Separate, because ringing and talking need a different design from recording |
 
 ## Machinery
 
@@ -34,20 +35,22 @@ A phone app that does everything does nothing with care. We're taking it apart. 
 |---|---|---|
 | **atproto-cf-auth** (PF-01) | Sign-in, and checking calls between services | Anything after sign-in |
 | **Bouncer** (PF-02) | Who may enter a shared space, and lists of account ids | Ordinary personal spaces. Names, closeness or content |
-| **Switchboard** (PF-03) | The phone network: calls, texts, caller identity, screening | Routing notes between apps |
+| **Switchboard** (PF-03) | Matching identities from outside AT Protocol with the accounts and services inside it. Today that's phone numbers: calls, texts, caller identity, screening | Anything with no outside identity to match, such as web recordings and tasks. Routing notes between apps |
 | **Antiphony** (PF-04) | Audio storage, transcripts and processing | Sign-in. Live calls |
 
 ```text
-   Takes          Vox Pop         Kinship        Bardcast       (Dialer)
-  send out      work through     know people   talk as group    talk live
-     |               |               |               |              |
-     +---------------+-------+-------+---------------+--------------+
-                             |
-          +------------------+-------------------+
-          |                                      |
-  the person's account                       machinery
-  (their notes, their spaces)     sign-in · Bouncer · Switchboard · Antiphony
+   Takes        Vox Pop       Kinship       Bardcast     (Audio browser)   (Dialer)
+  send out    work through  know people   talk as group    find audio     talk live
+     |             |             |              |               |             |
+     +-------------+-------------+-------+------+---------------+-------------+
+                                         |
+                      +------------------+-------------------+
+                      |                                      |
+              the person's account                       machinery
+              (their notes, their spaces)     sign-in · Bouncer · Switchboard · Antiphony
 ```
+
+Instruments in brackets don't exist yet.
 
 Each instrument uses only the parts it needs.
 
@@ -73,17 +76,12 @@ Each of these is a place where the first draft of this page and the code disagre
 - **Today:** the opposite. Kinship stopped sending ring lists on 2026-12-31, because it tells people only they can see their rings.
 - **Leaning:** keep the promise. A person could choose to share a list they made on purpose, such as "can ring through". Kinship never sends rings by itself.
 
-### Is Switchboard for phones, or for everything outside AT Protocol?
-
-- **First draft:** everything: texts, email, web recording, webhooks and tasks.
-- **Today:** phones only. Web and embed recordings go straight to Vox Pop's API, and Takes hands over tasks on the device.
-- **Leaning:** phones only. Web recording needs no bridge, and a part with one clear job is easier to trust and reuse. Email can find its home when something needs it.
-
 ### Should the apps share a look?
 
 - **First draft:** shared token names and audio visuals, with a swappable skin for each product.
 - **Today:** each product has its own tokens. The index says to leave them, and Takes keeps its theme and halftone strip until a second app wants them.
-- **Leaning:** share names and behavior, never a look. Start when a second app wants the halftone strip or the type that follows your voice.
+- **Decided:** every logo has a dot in it somewhere ([PHILOSOPHY.md](PHILOSOPHY.md)). Otherwise, each product looks like itself.
+- **Leaning:** share names and behavior, never a whole look. Start when a second app wants the halftone strip or the type that follows your voice.
 
 ## Not built yet
 

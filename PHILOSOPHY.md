@@ -14,6 +14,7 @@ Phonic Factory exists to build voice-first social software that cuts through noi
 ## Identity & Craft
 - **Software lab, not an agency:** We ship and operate our own opinionated software.
 - **Hardware manufacturer register:** Think Bell Labs, Braun, or Teenage Engineering rather than generic SaaS. Precision, restraint, clear specs, zero gimmicks (even the name *Phonic Factory* uses standard spelling rather than trendy misspellings).
+- **A dot in every logo:** Each product has its own look, and every logo has a dot somewhere in it. It's how you can tell they come from the same factory.
 - **Audio is tactile, never intrusive:** Never autoplay sound. On web surfaces, audio should feel like a physical instrument the user chooses to touch (short inflection demos, spoken spec briefs, live talkback intercoms).
 - **Hide the plumbing from end users:** Creators and friends should feel human warmth and portability, never XRPC or Lexicon jargon. Developers on our factory floor get blunt, rigorous, open-source specs.
 
