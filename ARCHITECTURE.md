@@ -81,7 +81,8 @@ Each of these is a place where the first draft of this page and the code disagre
 - **First draft:** shared token names and audio visuals, with a swappable skin for each product.
 - **Today:** each product has its own tokens. The index says to leave them, and Takes keeps its theme and halftone strip until a second app wants them.
 - **Decided:** every logo has a dot in it somewhere ([PHILOSOPHY.md](PHILOSOPHY.md)). Otherwise, each product looks like itself.
-- **Leaning:** share names and behavior, never a whole look. Start when a second app wants the halftone strip or the type that follows your voice.
+- **Decided:** share names, never a whole look. A new app uses the names in Takes' [`field-deck.css`](https://github.com/phonicfactory/takes/blob/main/src/theme/field-deck.css), which say what each thing is for (`--accent-record`, `--voice`, `--danger`), and gives them its own values. Apps that already have their own names keep them.
+- **Themes live in their apps,** not in this repo. When a second app uses the names, they become a small npm package. Shared pieces, such as the halftone strip, join it once two apps use them.
 
 ## Not built yet
 
