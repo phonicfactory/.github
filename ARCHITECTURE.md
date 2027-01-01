@@ -6,7 +6,7 @@ This page says how the products fit together and where they're heading. It isn't
 
 ## The idea
 
-A phone app that does everything does nothing with care. We're taking it apart. Capturing, sending, listening, knowing people and live calling are different acts, and each deserves its own instrument. The instruments share machinery, and the person owns what passes through them.
+A phone app that does everything does nothing with care. We're taking it apart. Capturing, sending, listening, talking as a group, knowing people and live calling are different acts, and each deserves its own instrument. The instruments share machinery, and the person owns what passes through them.
 
 ## What we hold to
 
@@ -15,7 +15,8 @@ A phone app that does everything does nothing with care. We're taking it apart. 
 3. **What you say belongs to you.** Its home should be your account, or your show's, not one of our apps.
 4. **Take the short path.** An app writes to a person's account itself. Shared services exist for what an app can't do alone, and aren't a toll booth in between.
 5. **Closeness is private.** Knowing who matters to someone is the most sensitive thing we hold. It leaves their device only when they choose.
-6. **Share on the second need.** Build something inside one product first. Move it to machinery when another product needs the same thing.
+6. **Names give things away.** What a space or list is called can reveal a friendship or a group, even when nobody can open it. Names never appear in public, and an address says nothing about what's inside or who it's for.
+7. **Share on the second need.** Build something inside one product first. Move it to machinery when another product needs the same thing.
 
 ## Instruments
 
@@ -24,7 +25,7 @@ A phone app that does everything does nothing with care. We're taking it apart. 
 | **Takes** | Say something and send it on | Private voice notes, on the web. Shares with a person, makes a task, or hands over a copy | Recording public prompts too. A native app for recording in the background |
 | **Vox Pop** | Listen to what comes back | Creates prompts, collects replies and works through them. Can collect on public prompts from other apps. Web, mobile, embed | "TweetDeck for voice": every prompt you have out, wherever it was recorded |
 | **Kinship** | Know your people | Android contacts app, with rings of closeness and a talk log. Live sharing is built but off | Helping other instruments respect closeness, if the person chooses |
-| **Bardcast** | Tell a story together | Game nights turned into an audio show in players' voices | Its place in this picture is undecided |
+| **Bardcast** | Talk as a group | Game nights turned into an audio show in players' voices. A campaign already works as a group chat | A group messaging app with a strong point of view, not a general one |
 | **Dialer** | Talk live | Doesn't exist | A separate app, because ringing and talking need a different design from recording |
 
 ## Machinery
@@ -38,7 +39,7 @@ A phone app that does everything does nothing with care. We're taking it apart. 
 
 ```text
    Takes          Vox Pop         Kinship        Bardcast       (Dialer)
-  send out      work through     know people    tell stories    talk live
+  send out      work through     know people   talk as group    talk live
      |               |               |               |              |
      +---------------+-------+-------+---------------+--------------+
                              |
@@ -83,10 +84,6 @@ Each of these is a place where the first draft of this page and the code disagre
 - **First draft:** shared token names and audio visuals, with a swappable skin for each product.
 - **Today:** each product has its own tokens. The index says to leave them, and Takes keeps its theme and halftone strip until a second app wants them.
 - **Leaning:** share names and behavior, never a look. Start when a second app wants the halftone strip or the type that follows your voice.
-
-### Does Bardcast fit the idea?
-
-It's built on the same machinery, but it isn't a piece of a phone. Either the idea is wider than "taking the phone apart", or Bardcast is a deliberate exception.
 
 ## Not built yet
 
