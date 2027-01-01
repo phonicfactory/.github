@@ -2,7 +2,7 @@
 
 The shared engineering contract for every repository under `github.com/phonicfactory`. A repo's own `CLAUDE.md` covers its architecture, commands and any exceptions. Where the two disagree, the repo's file wins, and it should say why.
 
-Read [PHILOSOPHY.md](PHILOSOPHY.md) for why these products exist.
+Read [PHILOSOPHY.md](PHILOSOPHY.md) for why these products exist. [ARCHITECTURE.md](ARCHITECTURE.md) is a draft of how they fit together, and what's undecided.
 
 ## 1. Standard stack
 
