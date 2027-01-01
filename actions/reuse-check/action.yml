@@ -1,0 +1,15 @@
+name: Check for reuse
+description: Warns when a pull request adds something another Phonic Factory repo already has. Never fails.
+
+# Run actions/checkout first, with `fetch-depth: 2`: this compares the pull request
+# with the branch it's going into, which is the first parent of what's checked out.
+
+runs:
+  using: composite
+  steps:
+    - if: github.event_name == 'pull_request'
+      shell: bash
+      continue-on-error: true
+      env:
+        CHECK: ${{ github.action_path }}/check.mjs
+      run: node "$CHECK"

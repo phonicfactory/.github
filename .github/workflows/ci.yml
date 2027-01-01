@@ -1,0 +1,24 @@
+name: CI
+
+# This repo's own checks. It can't call the shared workflow: that would test the
+# released `@v1`, not the change in front of you.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - run: npm run verify
+      - uses: ./actions/reuse-check
