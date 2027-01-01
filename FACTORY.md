@@ -26,6 +26,7 @@ Read [PHILOSOPHY.md](PHILOSOPHY.md) for why these products exist.
 
 - **CI only calls `verify`. Checks never live in workflow files.** Every repo has an `npm run verify` that runs its core checks and needs no credentials. The same command runs on a laptop, on GitHub Actions, and later on Cloudflare.
 - Checks that need more than the code, such as browser tests, container builds or a comparison with the main branch, stay in separate CI steps or jobs.
+- **The reuse check warns when a pull request adds something the factory already has.** It looks only at added lines, for the patterns in [`actions/reuse-check/known.mjs`](actions/reuse-check/known.mjs), and never fails a build. It can't spot a new idea written twice, so the index still matters. To keep a line on purpose, put `reuse-ok:` and the reason in a comment above it.
 - Pin third-party GitHub Actions to a commit SHA, and shared Phonic Factory workflows to a major version tag such as `@v1`.
 - Rulesets match required checks by name. Renaming a CI job means updating the ruleset at the same time, or nothing can merge.
 
@@ -52,6 +53,8 @@ Read [PHILOSOPHY.md](PHILOSOPHY.md) for why these products exist.
 
 - Keep domain logic separate from vendor SDKs, behind ports with swappable adapters. Ship in-memory or stub adapters so type checks and tests pass with no credentials.
 - Products use the shared machinery (PF-01 to PF-04) for auth, access policy, telephony and audio. Don't build a second copy inside a product.
+- **Look in [FACTORY-INDEX.md](FACTORY-INDEX.md) before writing anything about accounts, spaces, audio or phones.** It says what each repo has, and what's been written more than once.
+- Publishing a package, or moving shared code into one, updates the index in the same week.
 
 ## 6. Working with agents
 
@@ -93,4 +96,10 @@ A repo with its own jobs can use only the setup step, after `actions/checkout`:
 
 ```yaml
 - uses: phonicfactory/.github/actions/setup-node@v1
+```
+
+The shared workflow includes the reuse check. A repo with its own jobs adds it to one of them, and sets `fetch-depth: 2` (or `0`) on `actions/checkout`:
+
+```yaml
+- uses: phonicfactory/.github/actions/reuse-check@v1
 ```

@@ -1,0 +1,9 @@
+{
+  "name": "phonicfactory-shared",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "verify": "node --test actions/reuse-check/check.test.mjs"
+  }
+}

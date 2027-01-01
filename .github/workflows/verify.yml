@@ -22,6 +22,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # The commit and its parents, so the next step can see what a pull request adds.
+          fetch-depth: 2
+      # Only warns, so it isn't part of `verify`: it needs the list kept in this repo.
+      - uses: phonicfactory/.github/actions/reuse-check@v1
       - uses: phonicfactory/.github/actions/setup-node@v1
       - run: npm ci
       - run: npm run verify
