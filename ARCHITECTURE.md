@@ -82,6 +82,7 @@ Each of these is a place where the first draft of this page and the code disagre
 - **Today:** each product has its own tokens. The index says to leave them, and Takes keeps its theme and halftone strip until a second app wants them.
 - **Decided:** every logo has a dot in it somewhere ([PHILOSOPHY.md](PHILOSOPHY.md)). Otherwise, each product looks like itself.
 - **Decided:** share names, never a whole look. A new app uses the names in Takes' [`field-deck.css`](https://github.com/phonicfactory/takes/blob/main/src/theme/field-deck.css), which say what each thing is for (`--accent-record`, `--voice`, `--danger`), and gives them its own values. Apps that already have their own names keep them.
+- **Decided:** a page theme belongs to a person, not an app. It dresses the public pages they publish, in whichever app they published them. An app's own screens never wear one, so each product still looks like itself. Themes are `com.phonicfactory.page.theme` records in the person's account. The format lives in Vox Pop until a second app needs it.
 - **Themes live in their apps,** not in this repo. When a second app uses the names, they become a small npm package. Shared pieces, such as the halftone strip, join it once two apps use them.
 
 ## Not built yet
